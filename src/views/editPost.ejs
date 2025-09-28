@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Editar Post</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet" />
+</head>
+<body class="container">
+  <h4 class="center-align">Editar Post</h4>
+  <form action="/posts/<%= post._id %>/edit" method="POST" class="z-depth-2" style="padding: 24px; border-radius: 8px; background: #fff;">
+    <div class="input-field">
+      <input type="text" name="title" id="title" value="<%= post.title %>" minlength="5" maxlength="30" required class="validate" />
+      <label for="title" class="active">Título</label>
+      <span class="helper-text" data-error="Mínimo 5, máximo 30 caracteres" data-success="Válido"></span>
+    </div>
+    <div class="input-field">
+      <textarea name="content" id="content" class="materialize-textarea validate" minlength="10" required><%= post.content %></textarea>
+      <label for="content" class="active">Contenido</label>
+      <span class="helper-text" data-error="Mínimo 10 caracteres" data-success="Válido"></span>
+    </div>
+    <div class="input-field">
+      <input type="text" name="hashtags" id="hashtags" value="<%= post.hashtags.join(',') %>" pattern="^[^,]+(,[^,]+)*$" />
+      <label for="hashtags" class="active">Hashtags (separados por coma)</label>
+      <span class="helper-text">Ejemplo: ejemplo,social,media</span>
+    </div>
+    <div class="input-field">
+      <input type="url" name="imageUrl" id="imageUrl" value="<%= post.imageUrl %>" class="validate" />
+      <label for="imageUrl" class="active">URL de la imagen</label>
+      <span class="helper-text">Opcional. Debe ser una URL válida.</span>
+    </div>
+    <div class="center-align" style="margin-top: 24px;">
+      <button type="submit" class="btn waves-effect waves-light">Guardar Cambios</button>
+      <a href="/posts" class="btn-flat">Volver</a>
+    </div>
+  </form>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Media - Post</title>
+    <!-- Importar Materialize CSS -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"
+      rel="stylesheet"
+    />
+    <!-- Iconos de Google -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+  </head>
+    <div class="container">
+      <h4 class="center-align">Posts recientes</h4>
+      <div class="row">
+        <div class="col s12">
+          <a href="/posts/create" class="btn waves-effect waves-light right tooltipped" data-position="bottom" data-tooltip="Crear nuevo post" style="margin-bottom: 20px;">
+            <i class="material-icons left">add</i>Nuevo Post
+          </a>
+        </div>
+      </div>
+      <% if (typeof success !== 'undefined') { %>
+        <div class="card-panel green lighten-4 green-text text-darken-4"> <%= success %> </div>
+      <% } %>
+      <% if (typeof error !== 'undefined') { %>
+        <div class="card-panel red lighten-4 red-text text-darken-4"> <%= error %> </div>
+      <% } %>
+      <div class="row">
+        <% if (posts && posts.length > 0) { %>
+          <% for (var i = 0; i < posts.length; i++) { var post = posts[i]; %>
+            <div class="col s12 m6 l4">
+              <div class="card hoverable">
+                <% if (post.imageUrl) { %>
+                  <div class="card-image waves-effect waves-block waves-light">
+                    <img src="<%= post.imageUrl %>" alt="Imagen del post" class="activator" />
+                  </div>
+                <% } %>
+                <div class="card-content">
+                  <span class="card-title activator grey-text text-darken-4">
+                    <%= post.title %>
+                    <i class="material-icons right">more_vert</i>
+                  </span>
+                  <p><%= post.content.length > 100 ? post.content.substring(0, 100) + '...' : post.content %></p>
+                  <div style="margin-top:10px;">
+                    <% if (post.hashtags && post.hashtags.length > 0) { %>
+                      <% for (var j = 0; j < post.hashtags.length; j++) { %>
+                        <span class="chip blue lighten-4">#<%= post.hashtags[j] %></span>
+                      <% } %>
+                    <% } %>
+                  </div>
+                </div>
+                <div class="card-action">
+                  <div class="left">
+                    <span class="grey-text">Creado: <%= new Date(post.createdAt).toLocaleDateString() %></span>
+                  </div>
+                  <div class="right">
+                    <a href="/posts/<%= post._id %>/edit" class="btn-flat tooltipped" data-position="bottom" data-tooltip="Editar post"><i class="material-icons teal-text">edit</i></a>
+                    <form action="/posts/<%= post._id %>/delete" method="POST" style="display:inline;">
+                      <button type="submit" class="btn-flat tooltipped" data-position="bottom" data-tooltip="Eliminar post"><i class="material-icons red-text">delete</i></button>
+                    </form>
+                  </div>
+                </div>
+                <div class="card-reveal">
+                  <span class="card-title grey-text text-darken-4"><%= post.title %><i class="material-icons right">close</i></span>
+                  <p><%= post.content %></p>
+                  <p><strong>Autor:</strong> <%= post.user ? post.user.name : 'Desconocido' %></p>
+                  <p><strong>Actualizado:</strong> <%= post.updatedAt ? new Date(post.updatedAt).toLocaleDateString() : 'Nunca' %></p>
+                </div>
+              </div>
+            </div>
+          <% } %>
+        <% } else { %>
+          <div class="col s12">
+            <p class="center-align">No hay posts disponibles.</p>
+          </div>
+        <% } %>
+      </div>
+
+    <!-- Importar Materialize JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  </body>
+</html>
